@@ -69,11 +69,12 @@
       background: rgba(255, 255, 255, 0.95);
       border: 1.5px solid rgba(15, 23, 42, 0.25);
       border-radius: 12px;
-      padding: 4px;
+      padding: 2px;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
       display: none;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
       pointer-events: none;
     }
 
@@ -85,6 +86,7 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
+      transform: scale(1.28);
       display: block;
     }
 
@@ -684,44 +686,34 @@
       background: #e2e8f0;
     }
 
-    /* כרטיסייה 6: עוגה נקייה (ללא עיגול לבן) + תוויות מותאמות + הסבר מפורט מתחת */
+    /* כרטיסייה 6: עוגה מוגדלת + קווים מנחים לתוויות חיצוניות + הסבר מפורט מתחת */
     .bagrut-layout {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       height: 100%;
-      gap: 8px;
+      gap: 6px;
     }
 
     .bagrut-chart-zone {
       position: relative;
       width: 100%;
-      height: 175px;
+      height: 215px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
 
-    .pie-wrapper {
-      position: relative;
-      width: 136px;
-      height: 136px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .pie-svg {
+    .bagrut-stage-svg {
       width: 100%;
       height: 100%;
       overflow: visible;
-      filter: drop-shadow(0 6px 14px rgba(15, 23, 42, 0.16));
     }
 
     .pie-pct-label {
       font-family: 'Heebo', sans-serif;
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 900;
       fill: #0f172a;
       text-anchor: middle;
@@ -729,73 +721,14 @@
       pointer-events: none;
     }
 
-    /* תוויות חיצוניות מיושרות בדיוק לכל פלח בלי חפיפה */
-    .callout-item {
-      position: absolute;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      pointer-events: none;
-    }
-
-    .callout-box {
-      background: #ffffff;
-      border: 1.5px solid #0f172a;
-      border-radius: 9px;
-      padding: 4px 7px;
-      font-size: 11px;
+    .callout-pill-text {
+      font-family: 'Heebo', sans-serif;
+      font-size: 11.5px;
       font-weight: 800;
-      color: #0f172a;
-      line-height: 1.2;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1);
-      text-align: center;
-    }
-
-    .callout-line {
-      height: 2.5px;
-      flex-shrink: 0;
-    }
-
-    /* 50% (החצי השמאלי של העוגה) -> תווית משמאל */
-    .callout-50 {
-      left: 2px;
-      top: 50%;
-      transform: translateY(-50%);
-      flex-direction: row;
-      max-width: 82px;
-    }
-
-    .callout-50 .callout-line {
-      width: 16px;
-      background: #d97706;
-    }
-
-    /* 20% (הפלח הימני העליון) -> תווית מימין למעלה */
-    .callout-20 {
-      right: 2px;
-      top: 22%;
-      transform: translateY(-50%);
-      flex-direction: row-reverse;
-      max-width: 86px;
-    }
-
-    .callout-20 .callout-line {
-      width: 16px;
-      background: #8338ec;
-    }
-
-    /* 30% (הפלח הימני התחתון) -> תווית מימין למטה */
-    .callout-30 {
-      right: 2px;
-      top: 78%;
-      transform: translateY(-50%);
-      flex-direction: row-reverse;
-      max-width: 92px;
-    }
-
-    .callout-30 .callout-line {
-      width: 16px;
-      background: #ff006e;
+      fill: #0f172a;
+      text-anchor: middle;
+      dominant-baseline: central;
+      pointer-events: none;
     }
 
     /* הסבר מפורט מקורי מתחת לעוגה */
@@ -1073,40 +1006,44 @@
         render: () => `
           <div class="bagrut-layout">
             <div class="bagrut-chart-zone">
-              <!-- חיווי 50% (צד שמאל של העוגה) -->
-              <div class="callout-item callout-50">
-                <div class="callout-box">מבחן בכתב</div>
-                <div class="callout-line"></div>
-              </div>
+              <svg class="bagrut-stage-svg" viewBox="0 0 360 215" aria-label="תרשים עוגה: 50% מבחן בכתב, 30% הערכה חלופית דיאלוג, 20% מבדק מדוברת">
+                <defs>
+                  <filter id="pieShadow" x="-15%" y="-15%" width="130%" height="130%">
+                    <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.18" />
+                  </filter>
+                </defs>
 
-              <!-- עוגה מלאה עם האחוזים בפנים וללא עיגול מרכזי -->
-              <div class="pie-wrapper" aria-label="תרשים עוגה: 50% מבחן בכתב, 30% הערכה חלופית דיאלוג, 20% מבדק מדוברת">
-                <svg class="pie-svg" viewBox="0 0 120 120">
-                  <!-- 50%: החצי השמאלי -->
-                  <path d="M 60 60 L 60 6 A 54 54 0 1 0 60 114 Z" fill="#ffbe0b" stroke="#0f172a" stroke-width="1.8" />
-                  <!-- 30%: החלק הימני התחתון -->
-                  <path d="M 60 60 L 60 114 A 54 54 0 0 0 111.36 43.31 Z" fill="#ff006e" stroke="#0f172a" stroke-width="1.8" />
-                  <!-- 20%: החלק הימני העליון -->
-                  <path d="M 60 60 L 111.36 43.31 A 54 54 0 0 0 60 6 Z" fill="#8338ec" stroke="#0f172a" stroke-width="1.8" />
+                <!-- עוגה מוגדלת (רדיוס 68, מרכז 180,108) -->
+                <g filter="url(#pieShadow)">
+                  <!-- 50% (החצי השמאלי) -->
+                  <path d="M 180 108 L 180 40 A 68 68 0 1 0 180 176 Z" fill="#ffbe0b" stroke="#0f172a" stroke-width="2" />
+                  <!-- 30% (הפלח הימני התחתון) -->
+                  <path d="M 180 108 L 180 176 A 68 68 0 0 0 244.68 86.98 Z" fill="#ff006e" stroke="#0f172a" stroke-width="2" />
+                  <!-- 20% (הפלח הימני העליון) -->
+                  <path d="M 180 108 L 244.68 86.98 A 68 68 0 0 0 180 40 Z" fill="#8338ec" stroke="#0f172a" stroke-width="2" />
+                </g>
 
-                  <!-- אחוזים בתוך העוגה -->
-                  <text x="33" y="60" class="pie-pct-label">50%</text>
-                  <text x="84" y="82" class="pie-pct-label" style="fill:#ffffff;">30%</text>
-                  <text x="82" y="34" class="pie-pct-label" style="fill:#ffffff;">20%</text>
-                </svg>
-              </div>
+                <!-- אחוזים בתוך הפלחים -->
+                <text x="144" y="109" class="pie-pct-label">50%</text>
+                <text x="212" y="136" class="pie-pct-label" style="fill:#ffffff;">30%</text>
+                <text x="208" y="74" class="pie-pct-label" style="fill:#ffffff;">20%</text>
 
-              <!-- חיווי 20% (ימין למעלה מול הפלח הסגול) -->
-              <div class="callout-item callout-20">
-                <div class="callout-box">מבדק מדוברת</div>
-                <div class="callout-line"></div>
-              </div>
+                <!-- קווים מנחים מהיקף העוגה אל התוויות (ללא חיתוך העוגה) -->
+                <!-- מבדק מדוברת (20% - למעלה משמאל לעוגה) -->
+                <line x1="215" y1="50" x2="105" y2="26" stroke="#0f172a" stroke-width="2" stroke-linecap="round" />
+                <rect x="38" y="11" width="96" height="26" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.6" />
+                <text x="86" y="25" class="callout-pill-text">מבדק מדוברת</text>
 
-              <!-- חיווי 30% (ימין למטה מול הפלח הוורוד) -->
-              <div class="callout-item callout-30">
-                <div class="callout-box">הערכה חלופית דיאלוג</div>
-                <div class="callout-line"></div>
-              </div>
+                <!-- מבחן בכתב (50% - מימין לעוגה) -->
+                <line x1="112" y1="108" x2="262" y2="108" stroke="#0f172a" stroke-width="2" stroke-linecap="round" />
+                <rect x="256" y="94" width="94" height="28" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.6" />
+                <text x="303" y="109" class="callout-pill-text">מבחן בכתב</text>
+
+                <!-- הערכה חלופית דיאלוג (30% - למטה משמאל לעוגה) -->
+                <line x1="218" y1="164" x2="122" y2="192" stroke="#0f172a" stroke-width="2" stroke-linecap="round" />
+                <rect x="24" y="178" width="136" height="28" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.6" />
+                <text x="92" y="193" class="callout-pill-text">הערכה חלופית דיאלוג</text>
+              </svg>
             </div>
 
             <!-- הסבר מפורט מקורי מתחת לעוגה -->
