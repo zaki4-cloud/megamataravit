@@ -6,7 +6,7 @@
   <title>מגמת ערבית - לומדים אחרת. מצליחים יותר.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     * {
       box-sizing: border-box;
@@ -26,65 +26,73 @@
       overflow-x: hidden;
     }
 
-    /* מעטפת ראשית ביחס של התמונה הראשית */
+    /* מעטפת ראשית עם הצגת התמונה במלואה ללא חיתוך */
     .app-shell {
       position: relative;
       width: 100%;
       max-width: 480px;
       aspect-ratio: 9 / 15.6;
-      background-image: url('main-bg.jpg');
-      background-size: cover;
-      background-position: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+      background-color: #1a1510;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.78);
       overflow: hidden;
       user-select: none;
     }
 
-    /* תפריט המבורגר בפינה הימנית העליונה */
+    .main-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      display: block;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* אייקון המבורגר קומפקטי בפינה הימנית העליונה בלי לחתוך את הכותרת */
     .hamburger-btn {
       position: absolute;
-      top: 16px;
-      right: 16px;
+      top: 10px;
+      right: 10px;
       z-index: 40;
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      background: rgba(20, 24, 33, 0.75);
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      background: rgba(15, 23, 42, 0.78);
       backdrop-filter: blur(8px);
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       cursor: pointer;
       transition: transform 0.2s ease, background 0.2s ease;
     }
 
     .hamburger-btn:hover {
-      transform: scale(1.05);
-      background: rgba(20, 24, 33, 0.92);
+      transform: scale(1.06);
+      background: rgba(15, 23, 42, 0.94);
     }
 
     .hamburger-btn span {
       display: block;
-      width: 22px;
-      height: 2.5px;
+      width: 18px;
+      height: 2px;
       background: #ffffff;
       border-radius: 2px;
-      transition: 0.25s;
     }
 
     /* רשימה נפתחת מתפריט ההמבורגר */
     .nav-dropdown {
       position: absolute;
-      top: 68px;
-      right: 16px;
-      width: 250px;
-      background: rgba(255, 255, 255, 0.97);
+      top: 52px;
+      right: 10px;
+      width: 245px;
+      background: rgba(255, 255, 255, 0.98);
       backdrop-filter: blur(12px);
       border-radius: 16px;
-      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.4);
       padding: 8px;
       z-index: 45;
       display: none;
@@ -108,15 +116,15 @@
       border: none;
       text-align: right;
       font-family: 'Heebo', sans-serif;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 700;
       color: #1e293b;
-      padding: 10px 14px;
+      padding: 9px 12px;
       border-radius: 10px;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       transition: background 0.15s;
     }
 
@@ -125,7 +133,7 @@
       color: #92400e;
     }
 
-    /* שכבת אזורים לחיצים שקופים על התמונה הראשית */
+    /* שכבת אזורים לחיצים שקופים */
     .hotspots-layer {
       position: absolute;
       inset: 0;
@@ -136,28 +144,24 @@
       position: absolute;
       border-radius: 18px;
       cursor: pointer;
-      background: rgba(255, 255, 255, 0);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .hotspot-card:hover,
     .hotspot-card:active {
       transform: scale(1.03);
-      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.75);
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.8);
     }
 
-    /* מיקומי 6 הכרטיסיות בהתאמה מדויקת לתמונה הראשית */
-    /* שורה 1: מימין לשמאל */
+    /* מיקומי 6 הכרטיסיות בהתאמה לתמונה הראשית */
     .card-why     { top: 41.2%; right: 6.5%;  width: 27.5%; height: 19.2%; }
     .card-hours   { top: 41.2%; right: 36.2%; width: 27.5%; height: 19.2%; }
     .card-bonus   { top: 41.2%; right: 66.0%; width: 27.5%; height: 19.2%; }
-
-    /* שורה 2: מימין לשמאל */
     .card-special { top: 62.5%; right: 6.5%;  width: 27.5%; height: 19.2%; }
     .card-where   { top: 62.5%; right: 36.2%; width: 27.5%; height: 19.2%; }
     .card-bagrut  { top: 62.5%; right: 66.0%; width: 27.5%; height: 19.2%; }
 
-    /* אזורים לחיצים בתחתית המסך: טלפון (ימין) ווואטסאפ (שמאל) */
+    /* אייקון ימני לחיוג ואייקון שמאלי לוואטסאפ */
     .contact-phone-hotspot {
       position: absolute;
       bottom: 6.2%;
@@ -182,25 +186,25 @@
 
     .contact-phone-hotspot:hover,
     .contact-whatsapp-hotspot:hover {
-      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.8);
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.85);
     }
 
-    /* רקע כהה (Overlay) בעת פתיחת כרטיסייה — לחיצה עליו מחזירה למסך הראשי */
+    /* רקע חיצוני בעת פתיחת כרטיסייה — לחיצה עליו מחזירה למסך הראשי */
     .modal-backdrop {
       position: absolute;
       inset: 0;
-      background: rgba(15, 23, 42, 0.72);
+      background: rgba(15, 23, 42, 0.78);
       backdrop-filter: blur(6px);
       z-index: 50;
       display: none;
       justify-content: center;
       align-items: center;
-      padding: 18px;
+      padding: 8px;
     }
 
     .modal-backdrop.active {
       display: flex;
-      animation: fadeIn 0.22s ease-out;
+      animation: fadeIn 0.2s ease-out;
     }
 
     @keyframes fadeIn {
@@ -208,54 +212,61 @@
       to { opacity: 1; }
     }
 
-    /* חלונית הכרטיסייה הנפתחת */
+    /* ===== עיצוב ניקודיות מודרני + פריסה המכסה את העמוד ===== */
     .topic-modal {
       position: relative;
       width: 100%;
-      max-height: 88%;
-      background: #ffffff;
-      border-radius: 24px;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+      height: 100%;
+      background: #fffdf9;
+      background-image: radial-gradient(#cbd5e1 0.85px, transparent 0.85px);
+      background-size: 16px 16px;
+      border: 2px solid #0f172a;
+      border-radius: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      animation: popUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: popUp 0.24s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     @keyframes popUp {
-      from { opacity: 0; transform: scale(0.92) translateY(14px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
     }
 
-    /* סרגל עליון בכרטיסייה כולל אייקון בית לחזרה למסך הראשי */
+    /* סרגל עליון עם כותרת בשורה אחת ואייקון בית קומפקטי */
     .modal-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 18px;
-      background: #f8fafc;
-      border-bottom: 1px solid #e2e8f0;
-      gap: 10px;
+      padding: 13px 14px;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-bottom: 2px solid #0f172a;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
     .modal-title {
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 900;
       color: #0f172a;
-      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.2;
     }
 
     .home-btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: #fef3c7;
-      color: #92400e;
-      border: 1px solid #fcd34d;
-      border-radius: 12px;
-      padding: 7px 12px;
+      gap: 4px;
+      background: #0f172a;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 6px 10px;
       font-family: 'Heebo', sans-serif;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 800;
       cursor: pointer;
       flex-shrink: 0;
@@ -263,165 +274,224 @@
     }
 
     .home-btn:hover {
-      background: #fde68a;
+      background: #1e293b;
       transform: scale(1.04);
     }
 
     .modal-body {
-      padding: 18px;
+      padding: 15px 14px;
+      flex: 1;
       overflow-y: auto;
-      font-size: 15.5px;
-      line-height: 1.6;
-      color: #334155;
-      position: relative;
-    }
-
-    /* עיצוב כרטיסייה 1: למה חשוב ללמוד ערבית */
-    .why-bg-article {
-      position: relative;
-      border-radius: 16px;
-      overflow: hidden;
-      padding: 16px;
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-    }
-
-    .why-bg-article::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: url('ynet-article.jpg');
-      background-size: cover;
-      background-position: top center;
-      opacity: 0.13;
-      pointer-events: none;
-    }
-
-    .why-content {
-      position: relative;
-      z-index: 1;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      justify-content: space-between;
+      font-size: 15px;
+      line-height: 1.55;
+      color: #1e293b;
     }
 
-    .ynet-btn {
+    /* כרטיסייה 1: למה חשוב ללמוד ערבית */
+    .why-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .why-card-box {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-right: 5px solid #0284c7;
+      border-radius: 14px;
+      padding: 12px 13px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+      font-size: 14.5px;
+    }
+
+    .ynet-quote-box {
+      background: #fef2f2;
+      border: 1.5px solid #fecaca;
+      border-right: 5px solid #dc2626;
+      border-radius: 14px;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ynet-quote-text {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #7f1d1d;
+      font-style: italic;
+      line-height: 1.45;
+    }
+
+    .ynet-mini-link {
+      align-self: flex-start;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 8px;
+      gap: 5px;
       background: #dc2626;
       color: #ffffff;
       text-decoration: none;
-      font-weight: 700;
-      font-size: 14px;
-      padding: 10px 16px;
-      border-radius: 12px;
-      box-shadow: 0 6px 15px rgba(220, 38, 38, 0.25);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      transition: transform 0.15s, background 0.15s;
     }
 
-    /* עיצוב כרטיסייה 2: תכנית הלימודים */
+    .ynet-mini-link:hover {
+      background: #b91c1c;
+      transform: scale(1.03);
+    }
+
+    /* כרטיסייה 2: תכנית הלימודים */
     .schedule-grid {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
+      margin: auto 0;
     }
 
     .schedule-card {
-      background: #f0f9ff;
-      border: 1px solid #bae6fd;
+      background: #ffffff;
+      border: 1.5px solid #0f172a;
       border-radius: 16px;
-      padding: 14px 16px;
+      padding: 16px;
+      box-shadow: 4px 4px 0 #7dd3fc;
     }
 
     .schedule-card.senior {
-      background: #eff6ff;
-      border-color: #bfdbfe;
+      box-shadow: 4px 4px 0 #fde047;
     }
 
     .schedule-grade {
-      font-size: 17px;
-      font-weight: 800;
+      font-size: 18px;
+      font-weight: 900;
       color: #0369a1;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
+    }
+
+    .schedule-line {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .schedule-subline {
+      font-size: 15px;
+      font-weight: 600;
+      color: #334155;
+      margin-top: 4px;
     }
 
     .badge-highlight {
       display: inline-block;
       background: #dcfce7;
       color: #166534;
+      border: 1px solid #86efac;
       font-size: 13px;
-      font-weight: 700;
-      padding: 3px 10px;
+      font-weight: 800;
+      padding: 4px 12px;
       border-radius: 999px;
-      margin-top: 6px;
+      margin-top: 8px;
     }
 
-    /* עיצוב כרטיסייה 3: בונוס 25 נקודות */
+    /* כרטיסייה 3: בונוס 25 נקודות — ללא גלילה וללא נקודה בסוף */
+    .bonus-wrap {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      gap: 10px;
+    }
+
     .bonus-hero {
       text-align: center;
-      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      background: #ffffff;
+      border: 2px solid #0f172a;
+      box-shadow: 5px 5px 0 #fbbf24;
       border-radius: 18px;
-      padding: 18px;
-      margin-bottom: 14px;
-      border: 1px solid #f59e0b;
+      padding: 16px 12px;
     }
 
     .bonus-number {
       font-size: 46px;
       font-weight: 900;
-      color: #b45309;
+      color: #d97706;
       line-height: 1;
     }
 
     .bonus-sub {
       font-size: 16px;
       font-weight: 800;
-      color: #78350f;
+      color: #0f172a;
       margin-top: 4px;
+    }
+
+    .bonus-mid-box {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 12px;
     }
 
     .subjects-pills {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin: 10px 0 14px;
+      margin-top: 8px;
     }
 
     .pill {
       background: #f1f5f9;
+      border: 1px solid #cbd5e1;
       color: #334155;
       font-weight: 700;
-      font-size: 13.5px;
-      padding: 5px 12px;
+      font-size: 12px;
+      padding: 3px 9px;
       border-radius: 999px;
     }
 
-    /* עיצוב כרטיסייה 4: מה מיוחד + קרוסלה */
+    .bonus-footer-note {
+      background: #fef3c7;
+      border: 1.5px solid #f59e0b;
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #78350f;
+      text-align: center;
+    }
+
+    /* כרטיסייה 4: מה מיוחד + קרוסלה */
     .special-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      margin-bottom: 14px;
+      gap: 7px;
+      margin-bottom: 10px;
     }
 
     .special-box {
-      background: #f8fafc;
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
       border-right: 4px solid #0284c7;
-      padding: 9px 12px;
+      padding: 8px 11px;
       border-radius: 10px;
-      font-size: 14.5px;
+      font-size: 13.5px;
       font-weight: 600;
-      color: #1e293b;
+      color: #0f172a;
     }
 
     .carousel-wrapper {
       position: relative;
       border-radius: 16px;
+      border: 2px solid #0f172a;
       overflow: hidden;
       background: #0f172a;
       aspect-ratio: 4 / 3;
+      flex-shrink: 0;
     }
 
     .carousel-img {
@@ -435,11 +505,11 @@
       position: absolute;
       bottom: 0;
       inset-inline: 0;
-      background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
       color: #ffffff;
-      padding: 20px 14px 10px;
-      font-size: 14px;
-      font-weight: 700;
+      padding: 20px 12px 9px;
+      font-size: 13.5px;
+      font-weight: 800;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -449,11 +519,11 @@
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      border: none;
-      background: rgba(255, 255, 255, 0.88);
+      border: 1.5px solid #0f172a;
+      background: rgba(255, 255, 255, 0.92);
       color: #0f172a;
       font-size: 18px;
       font-weight: 900;
@@ -461,89 +531,115 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
     }
 
-    .carousel-btn.prev { right: 10px; }
-    .carousel-btn.next { left: 10px; }
+    .carousel-btn.prev { right: 8px; }
+    .carousel-btn.next { left: 8px; }
 
-    /* עיצוב כרטיסייה 5: איפה לומדים */
+    /* כרטיסייה 5: איפה לומדים */
+    .where-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      height: 100%;
+    }
+
+    .where-lead {
+      background: #ffffff;
+      border: 1.5px solid #0f172a;
+      box-shadow: 4px 4px 0 #fb923c;
+      border-radius: 14px;
+      padding: 13px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
     .where-gallery {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr;
       gap: 10px;
-      margin-top: 14px;
+      flex: 1;
     }
 
     .where-gallery img {
       width: 100%;
-      aspect-ratio: 4 / 3;
+      height: 165px;
       object-fit: cover;
-      border-radius: 12px;
-      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      border: 1.5px solid #0f172a;
+      background: #e2e8f0;
     }
 
-    /* עיצוב כרטיסייה 6: תרשים עוגה לבגרות */
+    /* כרטיסייה 6: תרשים עוגה מפלטת המסך הראשי — ללא גלילה */
     .pie-container {
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
       align-items: center;
-      gap: 16px;
+      height: 100%;
+      gap: 10px;
     }
 
     .pie-chart {
-      width: 185px;
-      height: 185px;
+      width: 152px;
+      height: 152px;
       border-radius: 50%;
+      border: 2px solid #0f172a;
       background: conic-gradient(
-        #2563eb 0% 50%,
-        #16a34a 50% 80%,
-        #f59e0b 80% 100%
+        #7dd3fc 0% 50%,
+        #86efac 50% 80%,
+        #fb923c 80% 100%
       );
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.14);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
 
     .pie-center {
-      width: 74px;
-      height: 74px;
+      width: 64px;
+      height: 64px;
       background: #ffffff;
+      border: 1.5px solid #0f172a;
       border-radius: 50%;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       font-weight: 900;
-      font-size: 14px;
+      font-size: 13px;
       color: #0f172a;
-      box-shadow: inset 0 2px 6px rgba(0,0,0,0.08);
     }
 
     .legend-list {
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
 
     .legend-item {
       display: flex;
       align-items: flex-start;
-      gap: 10px;
-      background: #f8fafc;
-      padding: 10px 12px;
+      gap: 9px;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      padding: 8px 11px;
       border-radius: 12px;
-      font-size: 14px;
+      font-size: 13.5px;
+      line-height: 1.4;
     }
 
     .legend-dot {
       width: 14px;
       height: 14px;
       border-radius: 4px;
-      margin-top: 4px;
+      border: 1px solid #0f172a;
+      margin-top: 3px;
       flex-shrink: 0;
     }
   </style>
@@ -551,7 +647,10 @@
 <body>
 
   <div class="app-shell" id="appShell">
-    <!-- כפתור המבורגר עליון -->
+    <!-- תמונת הרקע הראשית מוצגת במלואה -->
+    <img src="main-bg.jpg" class="main-bg-img" alt="מגמת ערבית" />
+
+    <!-- אייקון המבורגר בפינה הימנית העליונה -->
     <button class="hamburger-btn" id="hamburgerBtn" aria-label="תפריט נושאים">
       <span></span>
       <span></span>
@@ -571,9 +670,9 @@
     <!-- אזורים לחיצים על גבי המסך הראשי -->
     <div class="hotspots-layer">
       <div class="hotspot-card card-why" data-topic="why" title="למה חשוב ללמוד ערבית?"></div>
-      <div class="hotspot-card card-hours" data-topic="hours" title="כמה שעות בשבוע?"></div>
+      <div class="hotspot-card card-hours" data-topic="hours" title="תכנית הלימודים"></div>
       <div class="hotspot-card card-bonus" data-topic="bonus" title="כמה בונוס זה נותן לי?"></div>
-      <div class="hotspot-card card-special" data-topic="special" title="מה מיוחד במגמת ערבית"></div>
+      <div class="hotspot-card card-special" data-topic="special" title="מה מיוחד במגמת ערבית?"></div>
       <div class="hotspot-card card-where" data-topic="where" title="איפה לומדים?"></div>
       <div class="hotspot-card card-bagrut" data-topic="bagrut" title="איך בנויה הבגרות?"></div>
 
@@ -590,7 +689,7 @@
         <div class="modal-header">
           <h2 class="modal-title" id="modalTitle"></h2>
           <button class="home-btn" id="homeBtn" title="חזרה למסך הראשי">
-            🏠 מסך ראשי
+            🏠 בית
           </button>
         </div>
         <div class="modal-body" id="modalBody"></div>
@@ -599,39 +698,68 @@
   </div>
 
   <script>
-    // רשימת התמונות לקרוסלה בכרטיסיית "מה מיוחד במגמת ערבית?"
-    // יש להחליף את שמות הקבצים לשמות הקבצים שתעלה לתיקיית האתר
+    // פונקציית גיבוי חכמה לטעינת תמונות (מטפלת גם בהבדלי סיומות .jpg / .JPG / .jpeg / .png)
+    function attachSmartImage(imgEl, baseName) {
+      const cleanBase = baseName.replace(/\.[^/.]+$/, '');
+      const candidates = [
+        `${cleanBase}.jpg`,
+        `${cleanBase}.JPG`,
+        `${cleanBase}.jpeg`,
+        `${cleanBase}.png`,
+        `./${cleanBase}.jpg`,
+        `images/${cleanBase}.jpg`
+      ];
+      let attempt = 0;
+      imgEl.onerror = () => {
+        attempt++;
+        if (attempt < candidates.length) {
+          imgEl.src = candidates[attempt];
+        } else {
+          imgEl.onerror = null;
+        }
+      };
+      imgEl.src = candidates[0];
+    }
+
+    // רשימת 14 התמונות לקרוסלה בכרטיסיית "מה מיוחד במגמת ערבית?"
     const CAROUSEL_IMAGES = [
-      { src: 'acco-1.jpg', label: 'סיור בעכו' },
-      { src: 'acco-2.jpg', label: 'חוויה תרבותית בעכו' },
-      { src: 'acco-3.jpg', label: 'על חומות עכו' },
-      { src: 'cooking-1.jpg', label: 'סדנת בישול' },
-      { src: 'cooking-2.jpg', label: 'מכינים יחד' },
-      { src: 'cooking-3.jpg', label: 'ארוחה משותפת' },
-      { src: 'theatre-1.jpg', label: 'הצגות בתיאטרון יפו' },
-      { src: 'dialogue-1.jpg', label: 'פאנל דיאלוג בערבית' },
-      { src: 'dialogue-2.jpg', label: 'הצגת עבודות דיאלוג' },
-      { src: 'game-escape-1.jpg', label: 'חדר בריחה דיגיטלי' },
-      { src: 'game-escape-2.jpg', label: 'אתגר פעלים בחדר בריחה' },
-      { src: 'game-bingo-1.jpg', label: 'בינגו כיתתי בערבית' },
-      { src: 'game-bingo-2.jpg', label: 'משחוק אינטראקטיבי' },
-      { src: 'class-atmosphere.jpg', label: 'אווירה משפחתית בכיתה' }
+      { base: 'acco-1', label: 'סיור בעכו' },
+      { base: 'acco-2', label: 'חוויה תרבותית בעכו' },
+      { base: 'acco-3', label: 'על חומות עכו' },
+      { base: 'cooking-1', label: 'סדנת בישול' },
+      { base: 'cooking-2', label: 'מכינים יחד' },
+      { base: 'cooking-3', label: 'ארוחה משותפת' },
+      { base: 'theatre-1', label: 'הצגות בתיאטרון יפו' },
+      { base: 'dialogue-1', label: 'פאנל דיאלוג בערבית' },
+      { base: 'dialogue-2', label: 'הצגת עבודות דיאלוג' },
+      { base: 'game-escape-1', label: 'חדר בריחה דיגיטלי' },
+      { base: 'game-escape-2', label: 'אתגר פעלים בחדר בריחה' },
+      { base: 'game-bingo-1', label: 'בינגו כיתתי בערבית' },
+      { base: 'game-bingo-2', label: 'משחוק אינטראקטיבי' },
+      { base: 'class-atmosphere', label: 'אווירה משפחתית בכיתה' }
     ];
 
     let currentSlide = 0;
 
-    // תוכן 6 הכרטיסיות
+    // תוכן 6 הכרטיסיות המעודכנות
     const TOPICS_DATA = {
       why: {
         title: 'למה חשוב ללמוד ערבית?',
         render: () => `
-          <div class="why-bg-article">
-            <div class="why-content">
-              <p><strong>ברחבי העולם חשוב לדעת אנגלית, ובמזרח התיכון חשוב לדעת ערבית.</strong></p>
-              <p>למידת השפה והיכרות עם התרבות יפתחו בפניך דלתות רבות — גם היום וגם בעתיד: בצבא ובקריירה.</p>
-              <p>בזכות הידע שתרכשו במגמה תוכלו להשתלב במגוון תפקידים בצבא כמו <strong>חיל המודיעין (8200, חצ"ב, 504), דובר צה"ל</strong> ועוד, ובהמשך להשתלב במגזר הביטחוני או בעסקים בעלי קשרים למדינות ערב.</p>
-              <a class="ynet-btn" href="https://www.ynet.co.il/news/article/bygdhitrfl" target="_blank" rel="noopener">
-                📰 לקריאת הכתבה המלאה ב-ynet ←
+          <div class="why-stack">
+            <div class="why-card-box">
+              <strong>ברחבי העולם חשוב לדעת אנגלית, ובמזרח התיכון חשוב לדעת ערבית.</strong><br/>
+              למידת השפה והיכרות עם התרבות יפתחו בפניך דלתות רבות — גם היום וגם בעתיד: בצבא ובקריירה.
+            </div>
+            <div class="why-card-box">
+              בזכות הידע שתרכשו במגמה תוכלו להשתלב במגוון תפקידים בצבא כמו <strong>חיל המודיעין (8200, חצ"ב, 504), דובר צה"ל</strong> ועוד, ובהמשך להשתלב במגזר הביטחוני או בעסקים בעלי קשרים למדינות ערב.
+            </div>
+            <div class="ynet-quote-box">
+              <div class="ynet-quote-text">
+                "ערבית היא כבר מזמן לא רק שפה — היא מפתח להבנת המציאות, לחיבור אנושי ולתפקידי מפתח"
+              </div>
+              <a class="ynet-mini-link" href="https://www.ynet.co.il/news/article/bygdhitrfl" target="_blank" rel="noopener">
+                📰 לכתבה המלאה ב-ynet ←
               </a>
             </div>
           </div>
@@ -643,12 +771,13 @@
           <div class="schedule-grid">
             <div class="schedule-card">
               <div class="schedule-grade">כיתה י'</div>
-              <div><strong>3 שעות שבועיות</strong></div>
+              <div class="schedule-line">3 שעות שבועיות</div>
               <span class="badge-highlight">✓ ללא לימודי אחה"צ</span>
             </div>
             <div class="schedule-card senior">
               <div class="schedule-grade">כיתות י"א – י"ב</div>
-              <div><strong>4.5 שעות שבועיות</strong> + שעתיים אחה"צ (עד 16:00)</div>
+              <div class="schedule-line">4.5 שעות שבועיות</div>
+              <div class="schedule-subline">+ שעתיים אחה"צ (עד 16:00)</div>
             </div>
           </div>
         `
@@ -656,18 +785,24 @@
       bonus: {
         title: 'כמה בונוס זה נותן לי?',
         render: () => `
-          <div class="bonus-hero">
-            <div class="bonus-number">25+</div>
-            <div class="bonus-sub">נקודות בונוס בחישוב ממוצע הבגרות!</div>
+          <div class="bonus-wrap">
+            <div class="bonus-hero">
+              <div class="bonus-number">25+</div>
+              <div class="bonus-sub">נקודות בונוס בחישוב ממוצע הבגרות!</div>
+            </div>
+            <div class="bonus-mid-box">
+              <div style="font-size:14px; font-weight:700;">בדיוק כמו המקצועות המדעיים והריאליים המובילים:</div>
+              <div class="subjects-pills">
+                <span class="pill">פיזיקה</span>
+                <span class="pill">מדעי המחשב</span>
+                <span class="pill">כימיה</span>
+                <span class="pill">ביולוגיה</span>
+              </div>
+            </div>
+            <div class="bonus-footer-note">
+              ...אבל עם דגש אמיתי על הכרת התרבות הערבית ואווירה חווייתית
+            </div>
           </div>
-          <p>בדיוק כמו המקצועות המדעיים והריאליים המובילים:</p>
-          <div class="subjects-pills">
-            <span class="pill">פיזיקה</span>
-            <span class="pill">מדעי המחשב</span>
-            <span class="pill">כימיה</span>
-            <span class="pill">ביולוגיה</span>
-          </div>
-          <p><strong>...אבל עם דגש אמיתי על הכרת התרבות הערבית ואווירה חווייתית.</strong></p>
         `
       },
       special: {
@@ -680,7 +815,7 @@
             <div class="special-box">למידה חווייתית המשלבת עבודה בקבוצות, משחק, סיורים, הצגות, בישול וסדנאות.</div>
           </div>
           <div class="carousel-wrapper">
-            <img id="carouselImg" class="carousel-img" src="${CAROUSEL_IMAGES[0].src}" alt="${CAROUSEL_IMAGES[0].label}" />
+            <img id="carouselImg" class="carousel-img" alt="${CAROUSEL_IMAGES[0].label}" />
             <button class="carousel-btn prev" id="prevSlideBtn" aria-label="תמונה קודמת">›</button>
             <button class="carousel-btn next" id="nextSlideBtn" aria-label="תמונה הבאה">‹</button>
             <div class="carousel-caption">
@@ -693,12 +828,14 @@
       where: {
         title: 'איפה לומדים?',
         render: () => `
-          <p style="font-size:17px; font-weight:700; color:#0f172a;">
-            במרחב דיאלוגי נעים ומיוחד המאפשר למידה באווירה אחרת.
-          </p>
-          <div class="where-gallery">
-            <img src="class-atmosphere.jpg" alt="המרחב הלימודי בכיתה" />
-            <img src="dialogue-2.jpg" alt="למידה דיאלוגית בקבוצות" />
+          <div class="where-wrap">
+            <div class="where-lead">
+              במרחב דיאלוגי נעים ומיוחד המאפשר למידה באווירה אחרת.
+            </div>
+            <div class="where-gallery">
+              <img id="whereImg1" alt="המרחב הלימודי בכיתה" />
+              <img id="whereImg2" alt="למידה דיאלוגית בקבוצות" />
+            </div>
           </div>
         `
       },
@@ -709,20 +846,20 @@
             <div class="pie-chart" aria-label="תרשים עוגה: 50% מבחן בכתב, 30% הערכה חלופית, 20% בחינה ממוחשבת">
               <div class="pie-center">
                 <span>5 יח"ל</span>
-                <span style="font-size:11px; color:#64748b;">100%</span>
+                <span style="font-size:10px; color:#64748b;">100%</span>
               </div>
             </div>
             <div class="legend-list">
               <div class="legend-item">
-                <span class="legend-dot" style="background:#2563eb;"></span>
+                <span class="legend-dot" style="background:#7dd3fc;"></span>
                 <div><strong>50%</strong> — מבחן בכתב</div>
               </div>
               <div class="legend-item">
-                <span class="legend-dot" style="background:#16a34a;"></span>
+                <span class="legend-dot" style="background:#86efac;"></span>
                 <div><strong>30%</strong> — הערכה חלופית על עבודת חקר דיאלוגית והצגת העבודה בערבית מדוברת</div>
               </div>
               <div class="legend-item">
-                <span class="legend-dot" style="background:#f59e0b;"></span>
+                <span class="legend-dot" style="background:#fb923c;"></span>
                 <div><strong>20%</strong> — בחינה ממוחשבת בערבית מדוברת</div>
               </div>
             </div>
@@ -734,18 +871,15 @@
     const hamburgerBtn = document.getElementById('hamburgerBtn');
     const navDropdown = document.getElementById('navDropdown');
     const modalBackdrop = document.getElementById('modalBackdrop');
-    const topicModal = document.getElementById('topicModal');
     const modalTitle = document.getElementById('modalTitle');
     const modalBody = document.getElementById('modalBody');
     const homeBtn = document.getElementById('homeBtn');
 
-    // פתיחת/סגירת תפריט המבורגר
     hamburgerBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       navDropdown.classList.toggle('open');
     });
 
-    // פתיחת כרטיסייה לפי נושא
     function openTopic(topicKey) {
       const topic = TOPICS_DATA[topicKey];
       if (!topic) return;
@@ -755,52 +889,51 @@
       modalBody.innerHTML = topic.render();
       modalBackdrop.classList.add('active');
 
-      // חיבור כפתורי קרוסלה אם נפתחה כרטיסיית "מה מיוחד"
       if (topicKey === 'special') {
         currentSlide = 0;
-        const prevBtn = document.getElementById('prevSlideBtn');
-        const nextBtn = document.getElementById('nextSlideBtn');
-        prevBtn.addEventListener('click', () => changeSlide(-1));
-        nextBtn.addEventListener('click', () => changeSlide(1));
+        const imgEl = document.getElementById('carouselImg');
+        attachSmartImage(imgEl, CAROUSEL_IMAGES[0].base);
+        document.getElementById('prevSlideBtn').addEventListener('click', () => changeSlide(-1));
+        document.getElementById('nextSlideBtn').addEventListener('click', () => changeSlide(1));
+      }
+
+      if (topicKey === 'where') {
+        attachSmartImage(document.getElementById('whereImg1'), 'class-atmosphere');
+        attachSmartImage(document.getElementById('whereImg2'), 'dialogue-2');
       }
     }
 
     function changeSlide(delta) {
       currentSlide = (currentSlide + delta + CAROUSEL_IMAGES.length) % CAROUSEL_IMAGES.length;
       const item = CAROUSEL_IMAGES[currentSlide];
-      document.getElementById('carouselImg').src = item.src;
-      document.getElementById('carouselImg').alt = item.label;
+      const imgEl = document.getElementById('carouselImg');
+      attachSmartImage(imgEl, item.base);
+      imgEl.alt = item.label;
       document.getElementById('carouselLabel').textContent = item.label;
       document.getElementById('carouselCounter').textContent = `${currentSlide + 1} / ${CAROUSEL_IMAGES.length}`;
     }
 
-    // חזרה למסך הראשי
     function closeToHome() {
       modalBackdrop.classList.remove('active');
       navDropdown.classList.remove('open');
     }
 
-    // לחיצה על 6 המלבנים במסך הראשי
     document.querySelectorAll('.hotspot-card').forEach(card => {
       card.addEventListener('click', () => openTopic(card.dataset.topic));
     });
 
-    // לחיצה על פריט מתוך תפריט ההמבורגר
     document.querySelectorAll('.nav-item').forEach(item => {
       item.addEventListener('click', () => openTopic(item.dataset.topic));
     });
 
-    // חזרה למסך ראשי מאייקון הבית
     homeBtn.addEventListener('click', closeToHome);
 
-    // חזרה למסך ראשי בלחיצה מחוץ לכרטיסייה (על הרקע הכהה)
     modalBackdrop.addEventListener('click', (e) => {
       if (e.target === modalBackdrop) {
         closeToHome();
       }
     });
 
-    // סגירת תפריט המבורגר בלחיצה מחוץ לו
     document.addEventListener('click', (e) => {
       if (!navDropdown.contains(e.target) && e.target !== hamburgerBtn) {
         navDropdown.classList.remove('open');
