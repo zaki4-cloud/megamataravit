@@ -58,17 +58,19 @@
       pointer-events: none;
     }
 
-    /* לוגו מובלט בפינה השמאלית העליונה (נטען מתוך logo.png אם קיים) */
+    /* לוגו בריבוע מעוגל קומפקטי בפינה השמאלית העליונה בלי לחתוך את הכותרת */
     .brand-logo-badge {
       position: absolute;
-      top: 10px;
-      left: 10px;
+      top: 8px;
+      left: 8px;
       z-index: 35;
-      background: rgba(255, 255, 255, 0.94);
+      width: 44px;
+      height: 44px;
+      background: rgba(255, 255, 255, 0.95);
       border: 1.5px solid rgba(15, 23, 42, 0.25);
-      border-radius: 13px;
-      padding: 5px 8px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      border-radius: 12px;
+      padding: 4px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
       display: none;
       align-items: center;
       justify-content: center;
@@ -80,10 +82,8 @@
     }
 
     .brand-logo-badge img {
-      max-height: 44px;
-      max-width: 82px;
-      width: auto;
-      height: auto;
+      width: 100%;
+      height: 100%;
       object-fit: contain;
       display: block;
     }
@@ -199,7 +199,7 @@
     .card-where   { top: 62.5%; right: 36.2%; width: 27.5%; height: 19.2%; }
     .card-bagrut  { top: 62.5%; right: 66.0%; width: 27.5%; height: 19.2%; }
 
-    /* אייקון ימני לחיוג ואייקון שמאלי לוואטסאפ — ללא אליפסה קבועה אחרי לחיצה */
+    /* אייקון ימני לחיוג ואייקון שמאלי לוואטסאפ */
     .contact-phone-hotspot {
       position: absolute;
       bottom: 6.2%;
@@ -456,7 +456,7 @@
       margin-top: 8px;
     }
 
-    /* כרטיסייה 3: בונוס 25 נקודות — ללא גלילה וללא נקודה בסוף */
+    /* כרטיסייה 3: בונוס 25 נקודות */
     .bonus-wrap {
       display: flex;
       flex-direction: column;
@@ -525,7 +525,7 @@
       line-height: 1.35;
     }
 
-    /* כרטיסייה 4: מה מיוחד + קרוסלה + כפתור חדר בריחה בולט */
+    /* כרטיסייה 4: מה מיוחד + קרוסלה (כותרת בראש התמונה!) */
     .special-wrap {
       display: flex;
       flex-direction: column;
@@ -597,7 +597,7 @@
       border: 2px solid #0f172a;
       overflow: hidden;
       background: #1e293b;
-      height: 175px;
+      height: 185px;
       flex-shrink: 0;
     }
 
@@ -608,23 +608,26 @@
       display: block;
     }
 
-    .carousel-caption {
+    /* כותרת הקרוסלה בראש התמונה כדי שלא תיחתך */
+    .carousel-caption-top {
       position: absolute;
-      bottom: 0;
+      top: 0;
       inset-inline: 0;
-      background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+      background: linear-gradient(rgba(15, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0.65) 75%, transparent 100%);
       color: #ffffff;
-      padding: 16px 10px 7px;
+      padding: 7px 11px 16px;
       font-size: 12.5px;
       font-weight: 800;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      z-index: 3;
+      pointer-events: none;
     }
 
     .carousel-btn {
       position: absolute;
-      top: 50%;
+      top: 56%;
       transform: translateY(-50%);
       width: 30px;
       height: 30px;
@@ -642,9 +645,7 @@
       z-index: 4;
     }
 
-    /* › פונה ימינה -> יורד במספר התמונה */
     .carousel-btn.prev { right: 7px; }
-    /* ‹ פונה שמאלה -> עולה במספר התמונה */
     .carousel-btn.next { left: 7px; }
 
     /* כרטיסייה 5: איפה לומדים */
@@ -683,36 +684,44 @@
       background: #e2e8f0;
     }
 
-    /* כרטיסייה 6: עוגה ממורכזת עם אחוזים בפנים וחיוויים מחוץ לעוגה */
-    .bagrut-center-stage {
-      position: relative;
-      width: 100%;
-      height: 100%;
+    /* כרטיסייה 6: עוגה נקייה (ללא עיגול לבן) + תוויות מותאמות + הסבר מפורט מתחת */
+    .bagrut-layout {
       display: flex;
-      align-items: center;
-      justify-content: center;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      gap: 8px;
     }
 
-    .pie-wrapper {
+    .bagrut-chart-zone {
       position: relative;
-      width: 156px;
-      height: 156px;
+      width: 100%;
+      height: 175px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
 
+    .pie-wrapper {
+      position: relative;
+      width: 136px;
+      height: 136px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     .pie-svg {
       width: 100%;
       height: 100%;
       overflow: visible;
-      filter: drop-shadow(0 8px 18px rgba(15, 23, 42, 0.16));
+      filter: drop-shadow(0 6px 14px rgba(15, 23, 42, 0.16));
     }
 
     .pie-pct-label {
       font-family: 'Heebo', sans-serif;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 900;
       fill: #0f172a;
       text-anchor: middle;
@@ -720,88 +729,102 @@
       pointer-events: none;
     }
 
-    .pie-center-badge {
-      position: absolute;
-      width: 56px;
-      height: 56px;
-      background: #ffffff;
-      border: 1.8px solid #0f172a;
-      border-radius: 50%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      font-size: 12px;
-      color: #0f172a;
-      pointer-events: none;
-    }
-
-    /* חיוויים היוצאים מהפרוסות בהתאמה לאחוזים */
+    /* תוויות חיצוניות מיושרות בדיוק לכל פלח בלי חפיפה */
     .callout-item {
       position: absolute;
       display: flex;
       align-items: center;
-      gap: 6px;
-      max-width: 138px;
+      gap: 5px;
       pointer-events: none;
     }
 
     .callout-box {
       background: #ffffff;
       border: 1.5px solid #0f172a;
-      border-radius: 10px;
-      padding: 5px 8px;
-      font-size: 11.5px;
+      border-radius: 9px;
+      padding: 4px 7px;
+      font-size: 11px;
       font-weight: 800;
       color: #0f172a;
-      line-height: 1.25;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.1);
+      line-height: 1.2;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1);
+      text-align: center;
     }
 
     .callout-line {
-      height: 2px;
-      background: #0f172a;
+      height: 2.5px;
       flex-shrink: 0;
     }
 
-    /* 50% (צד שמאל של העוגה, 0%-50% ב-conic/SVG): מבחן בכתב */
+    /* 50% (החצי השמאלי של העוגה) -> תווית משמאל */
     .callout-50 {
-      left: 4px;
+      left: 2px;
       top: 50%;
       transform: translateY(-50%);
       flex-direction: row;
+      max-width: 82px;
     }
 
     .callout-50 .callout-line {
-      width: 24px;
+      width: 16px;
       background: #d97706;
     }
 
-    /* 30% (צד ימין למעלה, 50%-80%): הערכה חלופית דיאלוג */
-    .callout-30 {
-      right: 4px;
-      top: 24%;
-      transform: translateY(-50%);
-      flex-direction: row-reverse;
-    }
-
-    .callout-30 .callout-line {
-      width: 24px;
-      background: #ff006e;
-    }
-
-    /* 20% (צד ימין למטה, 80%-100%): מבדק מדוברת */
+    /* 20% (הפלח הימני העליון) -> תווית מימין למעלה */
     .callout-20 {
-      right: 4px;
-      top: 76%;
+      right: 2px;
+      top: 22%;
       transform: translateY(-50%);
       flex-direction: row-reverse;
+      max-width: 86px;
     }
 
     .callout-20 .callout-line {
-      width: 24px;
+      width: 16px;
       background: #8338ec;
+    }
+
+    /* 30% (הפלח הימני התחתון) -> תווית מימין למטה */
+    .callout-30 {
+      right: 2px;
+      top: 78%;
+      transform: translateY(-50%);
+      flex-direction: row-reverse;
+      max-width: 92px;
+    }
+
+    .callout-30 .callout-line {
+      width: 16px;
+      background: #ff006e;
+    }
+
+    /* הסבר מפורט מקורי מתחת לעוגה */
+    .bagrut-details-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .bagrut-detail-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 11px;
+      padding: 7px 10px;
+      font-size: 12.2px;
+      line-height: 1.35;
+      color: #0f172a;
+    }
+
+    .bagrut-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      border: 1px solid #0f172a;
+      margin-top: 3px;
+      flex-shrink: 0;
     }
   </style>
 </head>
@@ -811,7 +834,7 @@
     <!-- תמונת הרקע הראשית מוצגת במלואה -->
     <img src="main-bg.jpg" class="main-bg-img" alt="מגמת ערבית" />
 
-    <!-- לוגו מובלט בפינה השמאלית העליונה (מוצג אם קיים קובץ logo.png) -->
+    <!-- לוגו בריבוע מעוגל קומפקטי בפינה השמאלית העליונה -->
     <div class="brand-logo-badge" id="brandLogoBadge">
       <img src="logo.png" id="brandLogoImg" alt="לוגו" />
     </div>
@@ -1018,15 +1041,15 @@
             </div>
 
             <div class="carousel-wrapper" id="carouselWrapper">
+              <div class="carousel-caption-top">
+                <span id="carouselLabel">${CAROUSEL_IMAGES[0].label}</span>
+                <span id="carouselCounter">1 / ${CAROUSEL_IMAGES.length}</span>
+              </div>
               <img id="carouselImg" class="carousel-img" alt="${CAROUSEL_IMAGES[0].label}" />
               <!-- חץ ימינה › מוריד במספר התמונה -->
               <button class="carousel-btn prev" id="prevSlideBtn" aria-label="תמונה קודמת">›</button>
               <!-- חץ שמאלה ‹ מעלה במספר התמונה -->
               <button class="carousel-btn next" id="nextSlideBtn" aria-label="תמונה הבאה">‹</button>
-              <div class="carousel-caption">
-                <span id="carouselLabel">${CAROUSEL_IMAGES[0].label}</span>
-                <span id="carouselCounter">1 / ${CAROUSEL_IMAGES.length}</span>
-              </div>
             </div>
           </div>
         `
@@ -1048,44 +1071,58 @@
       bagrut: {
         title: 'איך בנויה הבגרות?',
         render: () => `
-          <div class="bagrut-center-stage">
-            <!-- חיווי 50% מצד שמאל -->
-            <div class="callout-item callout-50">
-              <div class="callout-box">מבחן בכתב</div>
-              <div class="callout-line"></div>
-            </div>
+          <div class="bagrut-layout">
+            <div class="bagrut-chart-zone">
+              <!-- חיווי 50% (צד שמאל של העוגה) -->
+              <div class="callout-item callout-50">
+                <div class="callout-box">מבחן בכתב</div>
+                <div class="callout-line"></div>
+              </div>
 
-            <!-- עוגה ממורכזת עם אחוזים בפנים -->
-            <div class="pie-wrapper" aria-label="תרשים עוגה: 50% מבחן בכתב, 30% הערכה חלופית דיאלוג, 20% מבדק מדוברת">
-              <svg class="pie-svg" viewBox="0 0 120 120">
-                <!-- 50%: מ-0 מעלות (למעלה) דרך שמאל (180 מעלות) -->
-                <path d="M 60 60 L 60 6 A 54 54 0 1 0 60 114 Z" fill="#ffbe0b" stroke="#0f172a" stroke-width="1.8" />
-                <!-- 30%: מ-180 מעלות (למטה) דרך ימין עד 288 מעלות (108° מ-12:00) -->
-                <path d="M 60 60 L 60 114 A 54 54 0 0 0 111.36 43.31 Z" fill="#ff006e" stroke="#0f172a" stroke-width="1.8" />
-                <!-- 20%: מ-288 מעלות עד 360 מעלות (למעלה) -->
-                <path d="M 60 60 L 111.36 43.31 A 54 54 0 0 0 60 6 Z" fill="#8338ec" stroke="#0f172a" stroke-width="1.8" />
+              <!-- עוגה מלאה עם האחוזים בפנים וללא עיגול מרכזי -->
+              <div class="pie-wrapper" aria-label="תרשים עוגה: 50% מבחן בכתב, 30% הערכה חלופית דיאלוג, 20% מבדק מדוברת">
+                <svg class="pie-svg" viewBox="0 0 120 120">
+                  <!-- 50%: החצי השמאלי -->
+                  <path d="M 60 60 L 60 6 A 54 54 0 1 0 60 114 Z" fill="#ffbe0b" stroke="#0f172a" stroke-width="1.8" />
+                  <!-- 30%: החלק הימני התחתון -->
+                  <path d="M 60 60 L 60 114 A 54 54 0 0 0 111.36 43.31 Z" fill="#ff006e" stroke="#0f172a" stroke-width="1.8" />
+                  <!-- 20%: החלק הימני העליון -->
+                  <path d="M 60 60 L 111.36 43.31 A 54 54 0 0 0 60 6 Z" fill="#8338ec" stroke="#0f172a" stroke-width="1.8" />
 
-                <!-- כיתוב אחוזים בתוך הפלחים -->
-                <text x="27" y="60" class="pie-pct-label">50%</text>
-                <text x="86" y="84" class="pie-pct-label" style="fill:#ffffff;">30%</text>
-                <text x="86" y="34" class="pie-pct-label" style="fill:#ffffff;">20%</text>
-              </svg>
-              <div class="pie-center-badge">
-                <span>5 יח"ל</span>
-                <span style="font-size:9px; color:#64748b;">100%</span>
+                  <!-- אחוזים בתוך העוגה -->
+                  <text x="33" y="60" class="pie-pct-label">50%</text>
+                  <text x="84" y="82" class="pie-pct-label" style="fill:#ffffff;">30%</text>
+                  <text x="82" y="34" class="pie-pct-label" style="fill:#ffffff;">20%</text>
+                </svg>
+              </div>
+
+              <!-- חיווי 20% (ימין למעלה מול הפלח הסגול) -->
+              <div class="callout-item callout-20">
+                <div class="callout-box">מבדק מדוברת</div>
+                <div class="callout-line"></div>
+              </div>
+
+              <!-- חיווי 30% (ימין למטה מול הפלח הוורוד) -->
+              <div class="callout-item callout-30">
+                <div class="callout-box">הערכה חלופית דיאלוג</div>
+                <div class="callout-line"></div>
               </div>
             </div>
 
-            <!-- חיווי 30% מימין למעלה -->
-            <div class="callout-item callout-30">
-              <div class="callout-box">הערכה חלופית דיאלוג</div>
-              <div class="callout-line"></div>
-            </div>
-
-            <!-- חיווי 20% מימין למטה -->
-            <div class="callout-item callout-20">
-              <div class="callout-box">מבדק מדוברת</div>
-              <div class="callout-line"></div>
+            <!-- הסבר מפורט מקורי מתחת לעוגה -->
+            <div class="bagrut-details-list">
+              <div class="bagrut-detail-card">
+                <span class="bagrut-swatch" style="background:#ffbe0b;"></span>
+                <div><strong>50% מבחן בכתב</strong></div>
+              </div>
+              <div class="bagrut-detail-card">
+                <span class="bagrut-swatch" style="background:#ff006e;"></span>
+                <div><strong>30% הערכה חלופית</strong> על עבודת חקר דיאלוגית והצגת העבודה בערבית מדוברת.</div>
+              </div>
+              <div class="bagrut-detail-card">
+                <span class="bagrut-swatch" style="background:#8338ec;"></span>
+                <div><strong>20% בחינה ממוחשבת</strong> בערבית מדוברת</div>
+              </div>
             </div>
           </div>
         `
@@ -1120,7 +1157,6 @@
         const wrapperEl = document.getElementById('carouselWrapper');
         setFastImage(imgEl, CAROUSEL_IMAGES[0].src);
 
-        // חץ ימינה › יורד במספר התמונה (-1), חץ שמאלה ‹ עולה במספר התמונה (+1)
         document.getElementById('prevSlideBtn').addEventListener('click', (e) => {
           e.stopPropagation();
           changeSlide(-1);
